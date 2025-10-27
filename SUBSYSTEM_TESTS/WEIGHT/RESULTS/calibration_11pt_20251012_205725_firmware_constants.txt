@@ -1,0 +1,45 @@
+// ============================================================================
+// CALIBRATION CONSTANTS FOR STM32WL55 FIRMWARE
+// Generated: 2025-10-12 22:06:33
+// ============================================================================
+
+// --- 2-Point Linear Calibration ---
+const double CAL_2PT_SLOPE  = 0.038989556132;
+const double CAL_2PT_OFFSET = -4885.637797;
+// Formula: weight_g = CAL_2PT_SLOPE * raw_adc + CAL_2PT_OFFSET
+
+// --- 3-Point Linear Calibration ---
+const double CAL_3PT_SLOPE  = 0.038989555632;
+const double CAL_3PT_OFFSET = -4884.721885;
+// Formula: weight_g = CAL_3PT_SLOPE * raw_adc + CAL_3PT_OFFSET
+
+// --- Piecewise Linear Calibration ---
+#define N_PW_SEGMENTS 10
+
+typedef struct {
+  double adc_low;
+  double adc_high;
+  double slope;
+  double offset;
+} PW_Segment;
+
+PW_Segment piecewise_cal[N_PW_SEGMENTS] = {
+  { 125306.32, 232801.65, 0.039080731859, -4897.062692 },  // Seg 0: 0 - 2800g
+  { 196952.88, 305339.99, 0.039052943797, -4891.589753 },  // Seg 1: 2800 - 5600g
+  { 268650.42, 377434.21, 0.038157978118, -4651.156848 },  // Seg 2: 5600 - 8400g
+  { 342029.57, 448572.62, 0.039542833998, -5124.818509 },  // Seg 3: 8400 - 11200g
+  { 412838.86, 520294.91, 0.039178636673, -4974.463700 },  // Seg 4: 11200 - 14000g
+  { 484306.38, 592698.94, 0.038901288675, -4840.142295 },  // Seg 5: 14000 - 16800g
+  { 556283.43, 664553.83, 0.038445157022, -4586.403815 },  // Seg 6: 16800 - 19600g
+  { 629114.45, 736195.89, 0.039504071529, -5252.582233 },  // Seg 7: 19600 - 22400g
+  { 699993.22, 807922.95, 0.038671186223, -4669.568166 },  // Seg 8: 22400 - 25200g
+  { 772398.55, 1e12, 0.039409532603, -5239.865839 },  // Seg 9: 25200 - 28000g
+};
+
+// Usage:
+// for (int i = 0; i < N_PW_SEGMENTS; i++) {
+//   if (adc >= piecewise_cal[i].adc_low && adc < piecewise_cal[i].adc_high) {
+//     weight_g = piecewise_cal[i].slope * adc + piecewise_cal[i].offset;
+//     break;
+//   }
+// }

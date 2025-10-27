@@ -1,0 +1,6 @@
+=== INDOOR TEST SYSTEM LOG ===
+[978307211] INFO - Indoor test started
+[978307211] INFO - BAT VOLTAGE (9.7V)
+[978351487] INFO - Indoor test complete - 144 cycles
+[978351487] INFO - BAT VOLTAGE (9.5V)
+

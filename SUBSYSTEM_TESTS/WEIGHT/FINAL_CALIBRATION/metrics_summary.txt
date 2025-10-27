@@ -1,0 +1,19 @@
+== 2-Point Metrics ==
+MAE (g): 65.071
+RMSE (g): 74.127
+Max |error| (g): 109.900
+Mean error (bias, g): 3.814
+Std dev (g): 79.960
+Min expected (g): 1200.000
+Max expected (g): 26000.000
+N points: 7.000
+
+== 3-Point Metrics ==
+MAE (g): 42.014
+RMSE (g): 50.300
+Max |error| (g): 93.200
+Mean error (bias, g): -16.186
+Std dev (g): 51.441
+Min expected (g): 1200.000
+Max expected (g): 26000.000
+N points: 7.000
